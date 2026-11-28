@@ -31,13 +31,8 @@ CPU・バス・各 I/O・映像・音源はすべてこのリポジトリ内の 
 - **スタブ(常に 0 / no-op)**: `webx68k_hostfs_*`（Human68k ホストFSドライバ連携）、`get_scsi_*`（SCSI なし）
 - **推測実装**: `webx68k_keybuf_write_pointer`（IOCS ワーク 0x0812 のワードを返す。元コアの仕様が不明なため要確認）
 
-## テスト（`test/run_all.sh`）
-本物の glue(`px68k_libretro.js`) 上で Node から実行: 割り込み/描画/FM 音程(≈490Hz)、FDC+DMAC によるブートセクタ読込と実行、
-キー make/break と joystick、SASI 読込、セーブステートの決定性、RTC。
-`test/fetch_musashi_and_difftest.sh` で CPU の差分テスト。
-
 ## 重要な注意（未検証事項）
-- **実機 IPL ROM / 実ディスクでの動作確認はできていません**（ROM は著作物のため手元になく、自作の最小 IPL でのみ検証）。
+- **実機 IPL ROM / 実ディスクでの動作確認はできていません**
   IPL の起動・Human68k の起動・個々のゲームではレジスタ仕様の差でつまずく可能性があり、その場合は反復修正が必要です。
 - 音の絶対音程は OPM 4MHz クロック基準の計算値。FM の音色再現は簡易実装で、実機/fmgen と完全一致はしません。
 - タイミングは行単位（CPU は約 10MHz×設定倍率）。ラスタ割り込みに厳密に依存するソフトは動かない場合があります。
